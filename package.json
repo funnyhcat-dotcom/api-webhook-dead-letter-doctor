@@ -1,0 +1,49 @@
+{
+  "name": "api-webhook-dead-letter-doctor",
+  "version": "0.1.0",
+  "description": "Audit webhook dead-letter docs for DLQ behavior, failure criteria, retries, failed records, replay, idempotency, retention, privacy, signatures, ordering, and alerts.",
+  "type": "module",
+  "bin": {
+    "api-webhook-dead-letter-doctor": "bin/api-webhook-dead-letter-doctor.js"
+  },
+  "scripts": {
+    "check": "node --test && node bin/api-webhook-dead-letter-doctor.js examples/good.md --min-score 90 && node bin/api-webhook-dead-letter-doctor.js examples/bad.md --min-score 90 --expect-fail",
+    "test": "node --test"
+  },
+  "keywords": [
+    "api",
+    "webhook",
+    "dead-letter",
+    "dlq",
+    "replay",
+    "documentation",
+    "cli"
+  ],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "docs/",
+    "assets/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/funnyhcat-dotcom/api-webhook-dead-letter-doctor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/funnyhcat-dotcom/api-webhook-dead-letter-doctor/issues"
+  },
+  "homepage": "https://github.com/funnyhcat-dotcom/api-webhook-dead-letter-doctor#readme",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.js"
+  }
+}

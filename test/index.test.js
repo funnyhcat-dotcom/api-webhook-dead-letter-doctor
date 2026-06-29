@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { auditWebhookDeadLetterDocs, formatReport, parseArgs } from '../src/index.js';
+const good=readFileSync(new URL('../examples/good.md',import.meta.url),'utf8');
+const bad=readFileSync(new URL('../examples/bad.md',import.meta.url),'utf8');
+test('good webhook dead letter docs score highly',()=>{const r=auditWebhookDeadLetterDocs(good,{minScore:90});assert.equal(r.passed,true);assert.ok(r.score>=95)});
+test('bad docs fail with recommendations',()=>{const r=auditWebhookDeadLetterDocs(bad,{minScore:80});assert.equal(r.passed,false);assert.ok(r.score<25);assert.ok(r.recommendations.some(x=>x.includes('dead-letter')))});
+test('warnings catch risky webhook DLQ docs',()=>{const r=auditWebhookDeadLetterDocs('dead-letter payload headers replay signature HMAC',{minScore:1});assert.ok(r.warnings.length>=2)});
+test('formats readable report',()=>{assert.match(formatReport(auditWebhookDeadLetterDocs(bad)),/api-webhook-dead-letter-doctor score/)});
+test('parses args',()=>{assert.deepEqual(parseArgs(['docs.md','--min-score','90','--json']),{file:'docs.md',minScore:90,json:true,help:false,expectFail:false})});
